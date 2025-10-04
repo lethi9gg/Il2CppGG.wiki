@@ -47,6 +47,8 @@ Il2CppGG/
 ├── Type.lua (Module cho kiểu Il2Cpp)
 ├── Universalsearcher.lua (Module để định vị metadata và con trỏ chính)
 ├── Version.lua (Phát hiện phiên bản và chọn cấu trúc)
+├── Hook.lua
+├── Patch.lua
 └── build/
     └── Il2CppGG.lua (Script đã bundle, sẵn sàng sử dụng)
 ```
