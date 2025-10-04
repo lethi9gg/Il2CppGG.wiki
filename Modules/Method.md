@@ -11,6 +11,7 @@ Module xử lý methods Il2Cpp.
 - **GetName(method)**: Lấy tên method.
 - **GetDeclaringType(method)**: Lấy declaring class.
 - **GetReturnType(method)**: Lấy return type.
+- **SetValue(method)**: Set return value.
 - **GetParamCount(method)**: Lấy số params.
 - **GetParam(method)**: Lấy danh sách params (type, name, token), cache.
 - **IsInstance(method)**: Kiểm tra không static (METHOD_ATTRIBUTE_STATIC = 0x0010).
@@ -32,6 +33,12 @@ local params = meth:GetParam()
 for i, param in ipairs(params) do
   print(param.name, param.type:GetName())
 end
+
+-- Patch Memory
+meth:SetValue(9999) -- Set return value: 9999
+meth:RestoreValue() -- Off Patch
+
+-- Xem thêm test.lua
 ```
 
 ## Lưu ý
