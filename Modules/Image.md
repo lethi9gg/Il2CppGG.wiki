@@ -1,47 +1,65 @@
-# Module Image.lua
+# Image Module
 
-Module xử lý images/assemblies Il2Cpp.
+## Overview
+Image module quản lý các assembly (image) trong Il2Cpp, như Assembly-CSharp.dll. Nó cho phép lấy image bằng tên, đếm types, và truy vấn nested types. Hỗ trợ hash table để tìm class nhanh chóng.
 
-## Mô tả
-
-`Image.lua` cung cấp API để làm việc với images/assemblies, lấy types/classes, hỗ trợ corlib, exported types, và nested types.
-
-## Các hàm chính
-
-- **From(name)**: Lấy image từ tên (hoặc tất cả images nếu không có tên), cache info (index, typeCount, typeStart, name, assembly).
-- **GetName(image)**: Lấy tên image.
-- **GetFileName(image)**: Lấy tên file (giống GetName).
-- **GetAssembly(image)**: Lấy assembly pointer.
-- **GetEntryPoint(image)**: Lấy entry point method (nếu có).
-- **GetCorlib()**: Lấy corlib image.
-- **GetNumTypes(image)**: Lấy số types trong image.
-- **GetType(image, index)**: Lấy type theo index.
-- **GetTypes(image, exportedOnly)**: Lấy danh sách types, lọc exported nếu cần.
-- **IsExported(type)**: Kiểm tra visibility (public hoặc nested public).
-- **Class(image, namespace, name)**: Tìm class theo namespace và name, dùng hash table cache.
-- **FromTypeNameParseInfo(image, parseInfo, ignoreCase)**: Tìm class từ parse info, hỗ trợ exported types.
-- **GetExecutingImage()**: Lấy image đang chạy từ stack frames.
-- **GetCallingImage()**: Lấy image gọi từ stack frames.
-- **IsSystemType(klass)**: Kiểm tra System.Type.
-- **IsSystemReflectionAssembly(klass)**: Kiểm tra System.Reflection.Assembly.
-- **InitNameToClassHashTable(image, key)**: Khởi tạo hash table để tìm kiếm nhanh.
-- **AddNestedTypesToHashTable(image, handle, namespace, parentName)**: Thêm nested types vào hash.
-- **InitNestedTypes(image)**: Khởi tạo nested types cho image.
-- **GetCachedResourceData(image, name)**: Lấy resource data từ cache.
-- **ClearCachedResourceData()**: Xóa cache resource.
-
-## Ví dụ sử dụng
-
+## Installation/Usage
+Require qua Il2Cpp core:
 ```lua
-local Image = require("Image")
-local corlib = Image.GetCorlib()
-local klass = Image.Class(corlib, "System", "Int32")
-print(klass:GetName())  -- "Int32"
-local types = Image.GetTypes(corlib, true)  -- Chỉ exported types
+local Image = Il2Cpp.Image
 ```
 
-## Lưu ý
+## API Reference
 
-- Cache `__cache` và `nameToClassHashTable` để tối ưu tìm kiếm.
-- Hỗ trợ nested types và exported types.
-- Sử dụng `Il2Cpp.il2cpp_stack_frames` để lấy executing/calling image.
+### Il2Cpp.Image(name)
+- **Description**: Lấy image bằng tên hoặc tất cả images.
+- **Parameters**:
+  - `name` (string, optional): Tên image (e.g., "Assembly-CSharp.dll").
+- **Returns**: Table (image object) hoặc array (tất cả images).
+- **Example**:
+  ```lua
+  local assembly = Il2Cpp.Image("Assembly-CSharp")
+  print(assembly:GetName())  -- "Assembly-CSharp.dll"
+  ```
+
+### image:GetName()
+- **Description**: Lấy tên image.
+- **Returns**: String.
+
+### image:GetNumTypes()
+- **Description**: Lấy số lượng types/classes trong image.
+- **Returns**: Number.
+- **Example**:
+  ```lua
+  print(assembly:GetNumTypes())  -- e.g., 500
+  ```
+
+### image:GetType(index)
+- **Description**: Lấy class bằng index trong image.
+- **Parameters**:
+  - `index` (number): Index từ 0 đến GetNumTypes()-1.
+- **Returns**: Class object hoặc nil.
+- **Example**:
+  ```lua
+  local firstClass = assembly:GetType(0)
+  ```
+
+### image:InitNameToClassHashTable(key)
+- **Description**: Khởi tạo hash table để tìm class nhanh bằng tên (nested types included).
+- **Parameters**:
+  - `key` (string): Tên class để tìm.
+- **Returns**: Void (cập nhật nội bộ hash table).
+
+## Examples
+- Lấy tất cả images và đếm types:
+  ```lua
+  local images = Il2Cpp.Image()
+  for _, img in ipairs(images) do
+    print(img:GetName(), img:GetNumTypes())
+  end
+  ```
+
+## Notes
+- **Cache**: Sử dụng cache để tránh load lặp lại.
+- **Nested Types**: Hỗ trợ recursive add nested types vào hash table.
+- **Performance**: Hash table giúp tìm class O(1) sau init.
