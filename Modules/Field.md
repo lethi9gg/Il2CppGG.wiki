@@ -1,39 +1,73 @@
-# Module Field.lua
+# Field Module
 
-Module xử lý fields Il2Cpp.
+## Overview
+Field module quản lý fields, hỗ trợ get/set value cho instance/static, kiểm tra type, và offset.
 
-## Mô tả
-
-`Field.lua` cung cấp API để làm việc với fields, lấy/đặt giá trị (instance/static), kiểm tra type/access.
-
-## Các hàm chính
-
-- **GetName(field)**: Lấy tên field.
-- **GetParent(field)**: Lấy parent class.
-- **GetOffset(field)**: Lấy offset.
-- **GetType(field)**: Lấy type.
-- **IsInstance(field)**: Kiểm tra không static (FIELD_ATTRIBUTE_STATIC = 0x0010).
-- **IsNormalStatic(field)**: Kiểm tra static, không thread/literal.
-- **GetValue(field, obj)**: Lấy value instance từ obj + offset.
-- **SetValue(field, obj, value)**: Đặt value instance tại obj + offset.
-- **StaticGetValue(field)**: Lấy value static từ static_fields + offset.
-- **StaticSetValue(field, value)**: Đặt value static.
-- **From(addr_name)**: Tạo field từ address hoặc tên.
-
-## Ví dụ sử dụng
-
+## Installation/Usage
 ```lua
-local fld = Il2Cpp.Field("m_value")
-local obj = fld:GetParent():GetInstance()
-local val = fld:GetValue(obj)
-print(val)
-fld:SetValue(obj, 100)  -- Đặt value
-local staticVal = fld:StaticGetValue()
-print(staticVal)
+local Field = Il2Cpp.Field
 ```
 
-## Lưu ý
+## API Reference
 
-- Error nếu field không phải instance/static hợp lệ.
-- Sử dụng `Il2Cpp.type` để xác định flags cho get/set.
-- Tìm field theo tên qua `Meta.GetPointersToString`.
+### Il2Cpp.Field(addr_name)
+- **Description**: Tạo field từ address hoặc tên.
+- **Parameters**:
+  - `addr_name` (string|number).
+- **Returns**: Field object hoặc array.
+- **Example**:
+  ```lua
+  local points = Il2Cpp.Field("points")
+  ```
+
+### field:GetName()
+- **Description**: Lấy tên field.
+- **Returns**: String.
+
+### field:GetOffset()
+- **Description**: Lấy offset.
+- **Returns**: Number.
+
+### field:GetType()
+- **Description**: Lấy type.
+- **Returns**: Type object.
+
+### field:SetValue(obj, value)
+- **Description**: Set value cho instance field.
+- **Parameters**:
+  - `obj` (table): Array object addresses.
+  - `value` (any).
+- **Returns**: Array results (đã set).
+- **Example**:
+  ```lua
+  local instances = class:GetInstance()
+  points:SetValue(instances, 1000)
+  ```
+
+### field:StaticSetValue(value)
+- **Description**: Set value cho static field.
+- **Parameters**:
+  - `value` (any).
+- **Example**:
+  ```lua
+  points:StaticSetValue(9999)
+  ```
+
+### field:IsInstance()
+- **Description**: Kiểm tra instance field.
+- **Returns**: Boolean.
+
+### field:IsNormalStatic()
+- **Description**: Kiểm tra normal static field (không thread-static hoặc literal).
+- **Returns**: Boolean.
+
+## Examples
+- Set static field:
+  ```lua
+  local staticField = Il2Cpp.Field("globalVar")
+  staticField:StaticSetValue(42)
+  ```
+
+## Notes
+- **Errors**: Throw error nếu set sai type (instance vs static).
+- **Type Mapping**: Sử dụng Il2Cpp.type để map flags (e.g., int = 4).
