@@ -34,6 +34,17 @@ local Image = Il2Cpp.Image
   print(assembly:GetNumTypes())  -- e.g., 500
   ```
 
+### image:GetClass(namespace, name)
+- **Description**: Lấy class bằng namespace và name trong image.
+- **Parameters**:
+  - `namespace` (string): namespace string Namespace of the class.
+  - `name` (string): name string Name of the class
+- **Returns**: Class object hoặc nil.
+- **Example**:
+  ```lua
+  local firstClass = assembly:GetClass(nil, “PlayerScript”)
+  ```
+
 ### image:GetType(index)
 - **Description**: Lấy class bằng index trong image.
 - **Parameters**:
