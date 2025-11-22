@@ -1,40 +1,98 @@
-# Module Il2Cpp.lua
+# Il2Cpp Core Module
 
-Module cốt lõi của Il2CppGG.
+## Overview
+Il2Cpp là module chính của toolkit Il2CppGG, cung cấp framework cốt lõi để khởi tạo và quản lý Il2Cpp trong GameGuardian. Nó tự động detect và đăng ký global-metadata.dat và libil2cpp.so, hỗ trợ các phiên bản Il2Cpp từ 22 đến 31 (bao gồm obfuscated metadata). Module này tích hợp các module con như Image, Class, Method, v.v., và cung cấp các hàm tiện ích như fix pointer, đọc string UTF-8, và dumping toàn bộ metadata.
 
-## Mô tả
+Toolkit được thiết kế cho reverse engineering và modding game Unity, chạy trên Lua trong GameGuardian, hỗ trợ cả ARM32 và ARM64.
 
-`Il2Cpp.lua` định nghĩa các tiện ích cốt lõi, types, flags, enums, và xử lý pointers, align, strings. Đây là nơi khởi tạo các structs và API.
+## Installation/Usage
+Yêu cầu: GameGuardian cài đặt trên Android.
 
-## Các tiện ích chính
+1. Require module trong script Lua:
+   ```lua
+   require("init")
+   Il2Cpp()  -- Khởi tạo tự động
+   ```
 
-- **type**: Định nghĩa sizes/flags cho:
-  - Boolean, Byte, SByte, Int8, UInt8 (1 byte)
-  - Int16, UInt16 (2 bytes)
-  - Int32, UInt32, Float (4 bytes)
-  - Int64, UInt64, Double (8 bytes)
-  - Pointer, Size_t (pointSize)
-  - Object (0x10 x64, 0x8 x32)
-- **GetPtr(address)**: Lấy pointer value, fix x64/x32.
-- **FixValue(val)**: Fix value cho x64 (0x00FFFFFFFFFFFFFF) hoặc x32 (0xFFFFFFFF).
-- **gV(address, flags)**: Get value(s) từ address, hỗ trợ table hoặc single value.
-- **align(offset, align_to)**: Align offset theo kích thước.
-- **Utf8ToString(Address, length)**: Chuyển UTF8 thành string, cache kết quả.
-- **classGG(fields, version)**: Tạo class từ fields, lọc version, align fields, trả về struct với metatable.
-- **Il2CppFlags**: Flags cho Method/Field:
-  - Method: Access (private, public, v.v.), STATIC (0x0010), ABSTRACT (0x0400).
-  - Field: Access, STATIC (0x0010), LITERAL (0x0040).
-- **Il2CppTypeEnum**: Enums cho types (VOID, BOOLEAN, CLASS, STRING, SZARRAY, GENERICINST, v.v.).
+2. Config tùy chọn (nếu cần chỉ định thủ công):
+   ```lua
+   Il2Cpp({ metaStart = 0x12345678, metaEnd = 0x87654321, il2cppStart = 0xABCDEF, il2cppEnd = 0xFEDCBA })
+   ```
 
-## Khởi tạo
+## API Reference
 
-- Require [[Modules/Struct|Struct.lua]], [[Modules/Version|Version.lua]].
-- Set `Il2Cpp.Version` từ `Version()`, adjust default (22, 24.0, 24.1, 24.2, 27, 29, 29.1).
-- Tạo structs từ `Struct` (Il2CppGlobalMetadataHeader, Type, Class, MethodInfo, v.v.).
-- Trả về API với modules: Meta, Class, Field, Method, Object, Image, Type, Universalsearcher.
+### Il2Cpp(config)
+- **Description**: Khởi tạo Il2Cpp, tìm metadata và il2cpp nếu không cung cấp config.
+- **Parameters**:
+  - `config` (table, optional): `{metaStart, metaEnd, il2cppStart, il2cppEnd}` để override auto-detection.
+- **Returns**: Table Il2Cpp API với các module con (Image, Class, v.v.).
+- **Example**:
+  ```lua
+  require("init")
+  local il2cpp = Il2Cpp()
+  print(il2cpp.Version)  -- In phiên bản Il2Cpp detect được
+  ```
 
-## Lưu ý
+### Il2Cpp:Dumper(config, target)
+- **Description**: Dump metadata thành file C# (dump.cs), hỗ trợ filter theo image hoặc class.
+- **Parameters**:
+  - `config` (table, optional): `{DumpField = true, DumpMethod = true, DumpFieldOffset = true, ...}` để tùy chỉnh nội dung dump.
+  - `target` (table, optional): `{path = "dump.cs", image = {Il2Cpp.Image("Assembly-CSharp")}}` để chỉ định file output và filter image.
+- **Returns**: String (đường dẫn file dump).
+- **Example**:
+  ```lua
+  il2cpp:Dumper({DumpMethod = true}, {path = "/sdcard/dump.cs"})
+  gg.toast("Dump hoàn tất tại /sdcard/dump.cs")
+  ```
 
-- Hỗ trợ cả x64 và x32 architectures.
-- Không cần kết nối internet hoặc packages ngoài.
-- Cache strings để tối ưu.
+### Il2Cpp.FixValue(val)
+- **Description**: Mask pointer để tương thích 32/64-bit (loại bỏ bit cao không cần thiết).
+- **Parameters**:
+  - `val` (number): Giá trị pointer cần fix.
+- **Returns**: Number (fixed value).
+- **Example**:
+  ```lua
+  local fixedPtr = Il2Cpp.FixValue(0xFFFFFFFFFFFFFFFF)  -- Trở thành 0xFFFFFFFFFFFFFFF trên 64-bit
+  ```
+
+### Il2Cpp.GetPtr(address)
+- **Description**: Đọc giá trị pointer từ memory address.
+- **Parameters**:
+  - `address` (number): Địa chỉ memory.
+- **Returns**: Number (pointer value).
+- **Example**:
+  ```lua
+  local classPtr = Il2Cpp.GetPtr(0xABCDEF)
+  ```
+
+### Il2Cpp.Utf8ToString(address, length)
+- **Description**: Chuyển bytes UTF-8 từ memory thành string, với cache để tối ưu.
+- **Parameters**:
+  - `address` (number): Địa chỉ bắt đầu string.
+  - `length` (number, optional): Độ dài string (default: auto-detect).
+- **Returns**: String.
+- **Example**:
+  ```lua
+  local className = Il2Cpp.Utf8ToString(0x123456, 20)
+  print(className)  -- "PlayerScript"
+  ```
+
+## Examples
+- Khởi tạo và dump toàn bộ:
+  ```lua
+  require("init")
+  Il2Cpp():Dumper()
+  ```
+
+- Fix pointer và đọc string:
+  ```lua
+  local addr = 0xDEADBEEF
+  local fixed = Il2Cpp.FixValue(addr)
+  local str = Il2Cpp.Utf8ToString(fixed)
+  ```
+
+## Notes
+- **Compatibility**: Hỗ trợ Il2Cpp v22-31, auto-detect version qua Version module.
+- **Performance**: Sử dụng cache nội bộ để tránh đọc memory lặp lại.
+- **Errors**: Nếu metadata không tìm thấy, sẽ alert qua gg.alert().
+- **Logging**: Sử dụng `Il2Cpp.log:info()` để debug (cần enable log).
