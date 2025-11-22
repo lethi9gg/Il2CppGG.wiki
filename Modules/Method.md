@@ -25,8 +25,7 @@ Module xử lý methods Il2Cpp.
 ## Ví dụ sử dụng
 
 ```lua
-local Method = require("Method")
-local meth = Method:From(0x12345678)
+local meth = Il2Cpp.Method(0x12345678)
 print(meth:GetName())      -- "ToString"
 print(meth:IsStatic())     -- false
 local params = meth:GetParam()
