@@ -1,46 +1,92 @@
-# Module Class.lua
+# Class Module
 
-Module xử lý classes Il2Cpp.
+## Overview
+Class module quản lý classes trong Il2Cpp, hỗ trợ tìm bằng tên/address/index, lấy fields/methods, kiểm tra type (value/enum), và dump C#.
 
-## Mô tả
-
-`Class.lua` cung cấp API để làm việc với classes Il2Cpp, lấy thông tin chi tiết và hỗ trợ cache để tối ưu.
-
-## Các hàm chính
-
-- **GetName(klass)**: Lấy tên class, hỗ trợ generics (<T>).
-- **GetNamespace(klass)**: Lấy namespace.
-- **GetImage(klass)**: Lấy tên image.
-- **GetParent(klass)**: Lấy parent class.
-- **GetFields(klass)**: Lấy danh sách fields, cache và init types.
-- **GetField(klass, name)**: Tìm field theo tên.
-- **GetMethods(klass)**: Lấy danh sách methods, cache params/return type.
-- **GetMethod(klass, name, paramCount)**: Tìm method theo tên và số params.
-- **IsGeneric(klass)**: Kiểm tra is_generic flag.
-- **IsInflated(klass)**: Kiểm tra generic_class flag.
-- **IsNested(klass)**: Kiểm tra nested_type_count.
-- **GetInstanceSize(klass)**: Lấy instance size.
-- **GetInstance(klass)**: Tìm instances qua [[Modules/Object|Object:FindObjects]].
-- **GetInterfaces(klass)**: Lấy danh sách interfaces.
-- **GetIndex(klass)**: Lấy index từ byval_arg.data.
-- **GetPointersToIndex(index)**: Lấy pointer từ index.
-- **IsClassInfo(Address)**: Kiểm tra class info từ image name (cache).
-- **From(addr_name_index, add)**: Tạo class từ address/name/index, cache.
-
-## Ví dụ sử dụng
-
+## Installation/Usage
 ```lua
-local Class = require("Class")
-local klass = Class:From("System.Int32")
-print(klass:GetName())  -- "Int32"
-local fields = klass:GetFields()
-for _, field in ipairs(fields) do
-  print(field:GetName())
-end
+local Class = Il2Cpp.Class
 ```
 
-## Lưu ý
+## API Reference
 
-- Cache `__cache` và `IsClassCache` để tối ưu.
-- Hỗ trợ tìm class theo tên qua `Meta.GetPointersToString`.
-- Generic names được xử lý với `<T1, T2>` format.
+### Il2Cpp.Class(addr_name_index, add)
+- **Description**: Tạo class từ address, tên, hoặc index.
+- **Parameters**:
+  - `addr_name_index` (string|number): Tên, address, hoặc index.
+  - `add` (any, optional): Tham số bổ sung (add to list).
+- **Returns**: Class object hoặc array.
+- **Example**:
+  ```lua
+  local player = Il2Cpp.Class("PlayerScript")
+  ```
+
+### class:GetName()
+- **Description**: Lấy tên class (hỗ trợ generic với <T>).
+- **Returns**: String.
+
+### class:GetNamespace()
+- **Description**: Lấy namespace.
+- **Returns**: String.
+
+### class:GetFields()
+- **Description**: Lấy tất cả fields (cached).
+- **Returns**: Array field objects.
+
+### class:GetField(name)
+- **Description**: Tìm field bằng tên.
+- **Parameters**:
+  - `name` (string).
+- **Returns**: Field object hoặc nil.
+
+### class:GetMethods()
+- **Description**: Lấy tất cả methods (cached).
+- **Returns**: Array method objects.
+
+### class:GetMethod(name)
+- **Description**: Tìm method bằng tên.
+- **Parameters**:
+  - `name` (string).
+- **Returns**: Method object hoặc nil.
+
+### class:GetInstance()
+- **Description**: Tìm instances của class trong memory (sử dụng Object module).
+- **Returns**: Array object addresses.
+- **Example**:
+  ```lua
+  local instances = player:GetInstance()
+  print(#instances)  -- Số lượng objects
+  ```
+
+### class:IsValueType()
+- **Description**: Kiểm tra có phải value type.
+- **Returns**: Boolean.
+
+### class:IsEnum()
+- **Description**: Kiểm tra có phải enum.
+- **Returns**: Boolean.
+
+### class:Dump(config)
+- **Description**: Dump class thành C# string.
+- **Parameters**:
+  - `config` (table, optional): Cấu hình dump.
+- **Returns**: String.
+- **Example**:
+  ```lua
+  io.open("class_dump.cs", "w"):write(player:Dump())
+  ```
+
+## Examples
+- Tìm class và fields:
+  ```lua
+  local player = Il2Cpp.Class("Namespace.PlayerScript")
+  local fields = player:GetFields()
+  for _, f in ipairs(fields) do
+    print(f:GetName(), f:GetOffset())
+  end
+  ```
+
+## Notes
+- **Cache**: Cache class objects để tái sử dụng.
+- **Generic**: Hỗ trợ generic classes với type parameters.
+- **Index**: Sử dụng GetIndex() để lấy index nhanh hơn khi tìm lặp lại.
