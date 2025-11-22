@@ -1,48 +1,53 @@
-# Module Object.lua
+# Object Module
 
-Module xử lý việc tìm và thao tác đối tượng Il2Cpp trong bộ nhớ.
+## Overview
+Object module tìm và filter objects trong memory, hỗ trợ 64-bit Android SDK 30+ với fix reference.
 
-## Mô tả
-
-`Object.lua` cung cấp API để tìm, lọc, và xử lý các đối tượng Il2Cpp trong bộ nhớ ứng dụng, sử dụng GameGuardian. Module hỗ trợ vùng bộ nhớ REGION_ANONYMOUS và fix references cho Android SDK >=30.
-
-## Các hàm chính
-
-- **FilterObjects(self, Objects)**:
-  - Lọc danh sách đối tượng, chỉ giữ các object có flags 'A' (valid).
-  - Hỗ trợ fix references cho Android SDK >=30 bằng cách search QWORD với mask `0xB400000000000000`.
-  - Trả về danh sách đối tượng đã lọc.
-- **FindObjects(self, ClassAddress)**:
-  - Tìm đối tượng từ địa chỉ lớp, set ranges (REGION_ANONYMOUS), search pointer bằng `gg.searchPointer`.
-  - Hỗ trợ fix cho Android SDK >=30.
-  - Trả về danh sách đối tượng đã lọc qua `FilterObjects`.
-- **From(self, ClassesInfo)**:
-  - Tìm đối tượng từ danh sách thông tin lớp (`ClassesInfo`), gộp kết quả từ nhiều `FindObjects`.
-  - Trả về danh sách tất cả đối tượng.
-- **FindHead(Address)**:
-  - Tìm header của đối tượng bằng cách kiểm tra ngược lên 1000 offsets (4 bytes mỗi bước).
-  - Kiểm tra class info bằng `Class.IsClassInfo`.
-
-## Metatable
-
-- `__call = ObjectApi.From`: Cho phép gọi module như hàm để tìm đối tượng từ `ClassesInfo`.
-
-## Ví dụ sử dụng
-
+## Installation/Usage
 ```lua
-local ObjectApi = require("Object")
--- Tìm đối tượng từ class address
-local objects = ObjectApi:From({{address = "0x12345678"}})
-for _, obj in ipairs(objects) do
-  print(string.format("Object at: 0x%x", obj.address))
-end
--- Tìm header
-local head = ObjectApi.FindHead(0x12345678)
-print(string.format("Header value: 0x%x", head.value))
+local Object = Il2Cpp.Object
 ```
 
-## Lưu ý
+## API Reference
 
-- Module sử dụng `gg.loadResults`, `gg.searchPointer`, và `gg.getValuesRange` để tìm kiếm và lọc.
-- Fix references (Android SDK >=30) đảm bảo tương thích với hệ thống mới.
-- Đảm bảo set ranges đúng (mặc định REGION_ANONYMOUS).
+### Il2Cpp.Object(ClassesInfo)
+- **Description**: Tìm objects từ array classes.
+- **Parameters**:
+  - `ClassesInfo` (array): Array class tables.
+- **Returns**: Array object addresses.
+- **Example**:
+  ```lua
+  local objs = Il2Cpp.Object({playerClass})
+  ```
+
+### Object:FindObjects(ClassAddress)
+- **Description**: Tìm objects của class cụ thể.
+- **Parameters**:
+  - `ClassAddress` (string|number): Address class.
+- **Returns**: Array objects.
+- **Example**:
+  ```lua
+  local objs = Object:FindObjects(player.address)
+  ```
+
+### Object:FilterObjects(Objects)
+- **Description**: Filter valid objects (remove invalid refs).
+- **Parameters**:
+  - `Objects` (table): Array objects cần filter.
+- **Returns**: Filtered array.
+
+### Object:FindHead(Address)
+- **Description**: Tìm class head từ object address.
+- **Parameters**:
+  - `Address` (number).
+- **Returns**: Table {address, value}.
+
+## Examples
+- Tìm instances:
+  ```lua
+  local instances = player:GetInstance()  -- Sử dụng qua Class
+  ```
+
+## Notes
+- **Region**: Default gg.REGION_ANONYMOUS, có thể set `Object.regionObject`.
+- **SDK 30+**: Auto-fix references trên Android 64-bit.
