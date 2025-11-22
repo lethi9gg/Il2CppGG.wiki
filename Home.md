@@ -32,25 +32,29 @@ Il2CppGG là bộ công cụ toàn diện được viết bằng Lua để làm 
 ## 📂 Cấu trúc Dự án
 
 ```
+
 Il2CppGG/
-├── Androidinfo.lua (Helper cho thông tin thiết bị Android)
-├── buildLT9.lua (Script build để bundle modules)
-├── Class.lua (Module cho lớp Il2Cpp)
-├── Field.lua (Module cho trường Il2Cpp)
-├── Il2Cpp.lua (Module cốt lõi, xử lý phiên bản và tiện ích)
-├── Image.lua (Module cho hình ảnh/assembly Il2Cpp)
-├── init.lua (Điểm vào cho phát triển)
-├── Meta.lua (Module cho metadata Il2Cpp)
-├── Method.lua (Module cho phương thức Il2Cpp)
-├── Object.lua (Module cho thao tác đối tượng bộ nhớ)
-├── Struct.lua (Định nghĩa cấu trúc Il2Cpp cụ thể phiên bản)
-├── Type.lua (Module cho kiểu Il2Cpp)
-├── Universalsearcher.lua (Module để định vị metadata và con trỏ chính)
-├── Version.lua (Phát hiện phiên bản và chọn cấu trúc)
-├── Hook.lua
-├── Patch.lua
+├── Androidinfo.lua (Android device information helper)
+├── buildLT9.lua (Module bundling build script)
+├── Class.lua (Il2Cpp class module)
+├── Field.lua (Il2Cpp field module)
+├── Il2Cpp.lua (Core module for versioning and utilities)
+├── Image.lua (Il2Cpp image/assembly module)
+├── init.lua (Development entry point)
+├── Meta.lua (Il2Cpp metadata module)
+├── Method.lua (Il2Cpp method module)
+├── Object.lua (Memory object manipulation)
+├── Struct.lua (Version-specific Il2Cpp structures)
+├── Type.lua (Il2Cpp type module)
+├── Universalsearcher.lua (Metadata and pointer locator)
+├── Version.lua (Version detection and structure selection)
+├── Param.lua (Parameter operations module)
+├── Hook.lua (Memory hooking for modification and reverse engineering)
+├── Patch.lua (Memory Patch)
+├── Dump.lua (Class dumping to C# format)
+├── test.lua (Usage examples for hooking and dumping)
 └── build/
-    └── Il2CppGG.lua (Script đã bundle, sẵn sàng sử dụng)
+    └── Il2CppGG.lua (Bundled production script)
 ```
 
 Đối với sử dụng chung, bạn chỉ cần file `build/Il2CppGG.lua`. Các file khác dành cho phát triển và đóng góp.
@@ -64,7 +68,7 @@ Il2CppGG/
 
 ## 👤 Tác giả
 
-**LeThi9GG** - Người đam mê reverse engineering Il2Cpp.
+**LeThi9GG**
 
 ## 🤝 Đóng góp
 
