@@ -23,12 +23,11 @@ Module xử lý fields Il2Cpp.
 ## Ví dụ sử dụng
 
 ```lua
-local Field = require("Field")
-local fld = Field:From("m_value")
-local objAddr = 0x12345678
-local val = fld:GetValue(objAddr)
+local fld = Il2Cpp.Field("m_value")
+local obj = fld:GetParent():GetInstance()
+local val = fld:GetValue(obj)
 print(val)
-fld:SetValue(objAddr, 100)  -- Đặt value
+fld:SetValue(obj, 100)  -- Đặt value
 local staticVal = fld:StaticGetValue()
 print(staticVal)
 ```
