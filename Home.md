@@ -1,88 +1,287 @@
-# Il2CppGG
+# Il2CppGG Wiki
 
-A powerful toolset for inspecting and manipulating Il2Cpp for GameGuardian, written in Lua.
+**Repository:** [https://github.com/lethi9gg/Il2CppGG](https://github.com/lethi9gg/Il2CppGG)  
+**Author:** LeThi9GG   
+**License:** MIT (or as specified in repository)
 
-## 📖 Description
+Il2CppGG is a powerful Lua-based framework designed for GameGuardian on Android, providing advanced tools for interacting with Unity Il2Cpp games. It supports metadata parsing, class/field/method introspection, memory patching, hooking, object finding, and C# style dumping.
 
-Il2CppGG is a comprehensive toolkit written in Lua for working with Il2Cpp structures within the GameGuardian environment. It provides a full API to analyze and manipulate metadata, classes, methods, fields, data types, and objects in memory.
+The framework automatically detects Unity Il2Cpp versions (v22 to v31) and handles both 32-bit and 64-bit architectures.
 
-**Author**: [LeThi9GG](https://github.com/lethi9gg)
+## Table of Contents
 
-## ✨ Features
+- [Installation & Setup](#installation--setup)
+- [Initialization](#initialization)
+- [Core Concepts](#core-concepts)
+- [API Reference](#api-reference)
+  - [Il2Cpp Global Functions](#il2cpp-global-functions)
+  - [Image API](#image-api)
+  - [Class API](#class-api)
+  - [Field API](#field-api)
+  - [Method API](#method-api)
+  - [Type API](#type-api)
+  - [Param API](#param-api)
+  - [Object API](#object-api)
+- [Utilities](#utilities)
+  - [Patching](#patching)
+  - [Hooking](#hooking)
+  - [Dumping](#dumping)
+- [Examples](#examples)
+- [Supported Versions](#supported-versions)
+- [Troubleshooting](#troubleshooting)
 
-- **Dynamic Il2Cpp Versioning**: Automatically detects and adapts to Il2Cpp versions from v22 to v31.
-- **Full Il2Cpp Metadata Support**: Access and analyze global Il2Cpp metadata.
-- **Class Inspection**: Retrieve class information, including fields, methods, and properties.
-- **Type System**: Detailed type analysis with support for generics, arrays, and value types.
-- **Object Manipulation**: Find and manipulate Il2Cpp objects in memory.
-- **Memory Management**: Secure memory access and manipulation via GameGuardian.
-- **Caching System**: Optimizes performance through intelligent caching.
-- **Name-based Search**: Easily find fields and classes by name.
+## Installation & Setup
 
-## 📋 Requirements
+1. Download the latest release or clone the repository:
+   ```bash
+   git clone https://github.com/lethi9gg/Il2CppGG.git
+   ```
 
-- GameGuardian installed on an Android device.
-- Target application using the Il2Cpp framework.
-- Basic knowledge of Lua programming.
+2. For development: Use the folder structure with individual modules. Place all files in the same directory as your script.
 
-## ⚒️ Build
+3. For production: Use the bundled file `build/Il2CppGG.lua` (generated via `buildLT9.lua`).
 
-- In GameGuardian, run the script `buildLT9.lua` --> `build/Il2CppGG.lua`.
+4. In your GameGuardian Lua script:
+   ```lua
+   require("init")  -- For development mode
+   -- OR
+   -- Load the bundled build.Il2CppGG.lua
+   ```
 
-## 📂 Project Structure
+## Initialization
 
-
+```lua
+Il2Cpp({
+    log = {
+        INFO = true,   -- Enable info logging (default: false)
+        WARN = true,
+        ERROR = true
+    }
+})
 ```
 
-Il2CppGG/
-├── core/
-│   ├── Il2Cpp.lua (Core module, handles versioning and utilities)
-│   ├── Struct.lua (Defines version-specific Il2Cpp structures)
-│   ├── Version.lua (Version detection and structure selection)
-│   ├── Universalsearcher.lua (Module for locating metadata and key pointers)
-│   └── Meta.lua (Module for Il2Cpp metadata)
-├── api/
-│   ├── Class.lua (Module for Il2Cpp classes)
-│   ├── Field.lua (Module for Il2Cpp fields)
-│   ├── Method.lua (Module for Il2Cpp methods)
-│   ├── Type.lua (Module for Il2Cpp types)
-│   ├── Image.lua (Module for Il2Cpp images/assemblies)
-│   ├── Object.lua (Module for memory object manipulation)
-│   └── Param.lua (Parameter operations module)
-├── utils/
-│   ├── Androidinfo.lua (Helper for Android device information)
-│   ├── Hook.lua (Memory hooking for modification and reverse engineering)
-│   ├── Patch.lua (Memory Patch)
-│   └── Dump.lua (Class dumping to C# format)
-├── build/
-│   └── Il2CppGG.lua (Bundled, production-ready script)
-├── buildLT9.lua (Build script to bundle modules)
-├── init.lua (Entry point for development)
-└── test.lua (Usage examples for hooking and dumping)
+This initializes the framework, detects the Il2Cpp version, locates metadata, and prepares all APIs.
 
+Optional configuration:
+- `il2cppStart` / `il2cppEnd`: Manually specify code region.
+- `metaStart` / `metaEnd`: Manually specify metadata region.
+
+## Core Concepts
+
+- **Image**: Represents a loaded assembly (e.g., `Assembly-CSharp.dll`).
+- **Class**: Represents an Il2Cpp class with namespace and name.
+- **Field**: Instance or static field with offset and type.
+- **Method**: Function with parameters, return type, and pointer.
+- **Type**: Il2Cpp type information (value type, reference, enum, etc.).
+- **Object**: Runtime instances of classes in memory.
+- **Hooking/Patching**: Modify method behavior, parameters, fields, or calls at runtime.
+
+## API Reference
+
+### Il2Cpp Global Functions
+
+- `Il2Cpp.Image(name)` → Returns Image object or table of all images if name is nil.
+- `Il2Cpp.Class(searchParams)` → Find class by address, name, or index.
+- `Il2Cpp.Field(searchParams)` → Find field by name or address.
+- `Il2Cpp.Method(searchParams)` → Find method by name or address.
+- `Il2Cpp.Type(addressOrIndex)` → Create Type object.
+- `Il2Cpp.ToHex(value)` → Convert number to hex string.
+
+### Image API
+
+```lua
+local assembly = Il2Cpp.Image("Assembly-CSharp")
 ```
 
-For general use, you only need the `build/Il2CppGG.lua` file. Other files are for development and contribution.
+**Methods:**
+- `image:GetName()` → Assembly name.
+- `image:Class(namespace, className)` → Find class in this image (faster than global search).
+- `image:GetCachedResourceData(name)` → Retrieve embedded resource data.
 
-## 📝 Notes
+### Class API
 
-- This tool is designed for educational and research purposes.
-- Some features may require specific Il2Cpp versions.
-- Always be careful when modifying memory in a running application.
-- Use features responsibly and only on applications you own or have permission to analyze.
+```lua
+local PlayerClass = Il2Cpp.Image("Assembly-CSharp"):Class(nil, "PlayerScript")
+-- OR
+local PlayerClass = Il2Cpp.Class("PlayerScript")  -- Global search
+```
 
-## 👤 Author
+**Key Methods:**
+- `class:GetName()` → Full class name (handles generics like `List<int>`).
+- `class:GetNamespace()` → Namespace string.
+- `class:GetParent()` → Parent class object.
+- `class:GetInstance()` → Find runtime object instances (returns table of objects).
+- `class:GetFields()` → Table of all Field objects.
+- `class:GetMethods()` → Table of all Method objects (use `GetMethod(name)` for specific).
+- `class:GetMethod(name)` → Specific method.
+- `class:GetField(name)` → Specific field.
+- `class:GetIndex()` → Type definition index (useful for fast lookup).
+- `class:Dump(config)` → Dump class to C# source code (see [Dumping](#dumping)).
 
-**LeThi9GG**
+**Checks:**
+- `class:IsValueType()`
+- `class:IsEnum()`
 
-## 🤝 Contributing
+### Field API
 
-Contributions, bug reports, and feature requests are welcome! Please check the [[issues|https://github.com/lethi9gg/Il2CppGG/issues]] page.
+```lua
+local pointsField = PlayerClass:GetField("points")
+```
 
-## 📄 License
+**Properties:**
+- `field.name`
+- `field.offset` → Instance field offset.
+- `field:GetType()` → Type object.
+- `field:GetParent()` → Owning class.
 
-This project is licensed for educational and research purposes. Please respect the terms of use of any application you analyze using this tool.
+**Methods:**
+- `field:IsInstance()` → True if not static.
+- `field:IsNormalStatic()` → True if readable static field.
+- `field:GetValue(obj)` → Get value from instance(s). `obj` can be single object or table.
+- `field:SetValue(obj, value)` → Set value on instance(s).
+
+### Method API
+
+```lua
+local addPoints = PlayerClass:GetMethod("addPoints")
+```
+
+**Properties:**
+- `method.name`
+- `method.methodPointer` → Native function address.
+- `method:GetDeclaringType()` → Owning class.
+- `method:GetReturnType()` → Return Type object.
+- `method:GetParamCount()`
+- `method:GetParam()` → Table of parameter info.
+
+**Patching:**
+- `method:SetValue(value)` → Patch return value (e.g., always return false).
+- `method:RestoreValue()` → Revert patch.
+
+### Type API
+
+```lua
+local typeObj = Il2Cpp.Type(address)
+```
+
+**Checks:**
+- `Type.IsReference(type)`
+- `Type.IsStruct(type)`
+- `Type.IsEnum(type)`
+- `Type.IsValueType(type)`
+- `Type.IsArray(type)`
+- `Type.GetArrayInfo(type)` → Element type and rank.
+
+**Info:**
+- `type:GetName()`
+- `type:GetSize()`
+
+### Param API
+
+Used internally but exposed:
+- `param:GetName()`
+- `param:GetType()`
+- `param:GetToken()`
+
+### Object API
+
+```lua
+local objects = Il2Cpp.Object(PlayerClass)  -- Find all instances
+-- OR
+local objects = PlayerClass:GetInstance()
+```
+
+**Static call:**
+```lua
+Il2Cpp.Object.From({class1, class2, ...})  -- Search multiple classes
+```
+
+Handles Android SDK 30+ pointer obfuscation automatically.
+
+## Utilities
+
+### Patching
+
+Simple return value patch:
+```lua
+method:SetValue(false)      -- Always return false
+method:RestoreValue()       -- Revert
+```
+
+### Hooking
+
+Advanced hooking via `Hook.lua`:
+
+1. **Hook Field in Method**
+   ```lua
+   local hook = LateUpdate:field()
+   hook:setValues({{offset = points.offset, flags = "int", value = 9999}})
+   hook:off()  -- Disable
+   ```
+
+2. **Hook Parameter**
+   ```lua
+   local hook = addPoints:method()
+   hook:param({{param = 1, flags = "int", value = 999999}})
+   hook:off()
+   ```
+
+3. **Hook Method Call**
+   ```lua
+   local hook = LateUpdate:call()(addPoints)
+   hook:setValues({{param = 1, flags = "int", value = 999}})
+   hook:off()
+   ```
+
+### Dumping
+
+Dump class to C# file:
+```lua
+local cs = PlayerClass:Dump({
+    DumpField = true,
+    DumpProperty = true,
+    DumpMethod = true,
+    DumpFieldOffset = true,
+    DumpMethodOffset = true,
+    DumpTypeDefIndex = false
+})
+io.open("PlayerScript.cs", "w"):write(cs):close()
+```
+
+Global dump:
+```lua
+Il2Cpp:Dumper({
+    DumpField = true,
+    DumpMethod = true,
+    DumpFieldOffset = true,
+    DumpMethodOffset = true
+}, {
+    path = "dump.cs",                    -- Output file
+    image = {Il2Cpp.Image("Assembly-CSharp")}  -- Optional filter
+})
+```
+
+## Examples
+
+See `test.lua` in repository for full working example:
+- Finding class/image
+- Modifying fields
+- Patching methods
+- Multiple hook types
+
+## Supported Versions
+
+- Unity Il2Cpp versions: 22 → 31 (including 24.x, 27.x, 29.x)
+- Android architectures: ARM32 and ARM64
+- Tested on Android 8–14 (SDK 26–34)
+
+## Troubleshooting
+
+- **"Metadata file not valid"**: Wrong metadata region. Try manual `metaStart` config.
+- **No classes found**: Ensure game uses Il2Cpp (not Mono).
+- **Crashes on hook**: Invalid method pointer or protected memory.
+- **Obfuscated metadata**: Framework auto-detects and warns.
+
+For issues, open a GitHub issue with game name, Unity version, and error log.
 
 ---
-
-**Disclaimer**: This tool is for educational purposes only. Use responsibly and only on applications you own or have permission to analyze.
