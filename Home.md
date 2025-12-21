@@ -1,6 +1,6 @@
 # Il2CppGG Wiki
 
-**Repository:** [https://github.com/lethi9gg/Il2CppGG](https://github.com/lethi9gg/Il2CppGG)  
+**Repository:** [Il2CppGG](https://github.com/lethi9gg/Il2CppGG)  
 **Author:** LeThi9GG   
 **License:** MIT (or as specified in repository)
 
