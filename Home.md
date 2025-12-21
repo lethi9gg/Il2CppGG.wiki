@@ -1,83 +1,88 @@
 # Il2CppGG
 
-Một bộ công cụ mạnh mẽ để kiểm tra và thao tác Il2Cpp cho GameGuardian, được viết bằng Lua.
+A powerful toolset for inspecting and manipulating Il2Cpp for GameGuardian, written in Lua.
 
-## 📖 Mô tả
+## 📖 Description
 
-Il2CppGG là bộ công cụ toàn diện được viết bằng Lua để làm việc với cấu trúc Il2Cpp trong môi trường GameGuardian. Nó cung cấp API đầy đủ để phân tích và thao tác metadata, lớp, phương thức, trường, kiểu dữ liệu và đối tượng trong bộ nhớ.
+Il2CppGG is a comprehensive toolkit written in Lua for working with Il2Cpp structures within the GameGuardian environment. It provides a full API to analyze and manipulate metadata, classes, methods, fields, data types, and objects in memory.
 
-**Tác giả**: [LeThi9GG](https://github.com/lethi9gg)
+**Author**: [LeThi9GG](https://github.com/lethi9gg)
 
-## ✨ Tính năng
+## ✨ Features
 
-- **Phiên bản Il2Cpp động**: Tự động phát hiện và thích nghi với phiên bản Il2Cpp từ v22 đến v31.
-- **Hỗ trợ Metadata Il2Cpp đầy đủ**: Truy cập và phân tích metadata toàn cục Il2Cpp.
-- **Kiểm tra Lớp**: Lấy thông tin lớp, bao gồm trường, phương thức và thuộc tính.
-- **Hệ thống Kiểu**: Phân tích kiểu chi tiết với hỗ trợ generics, mảng và kiểu giá trị.
-- **Thao tác Đối tượng**: Tìm và thao tác đối tượng Il2Cpp trong bộ nhớ.
-- **Quản lý Bộ nhớ**: Truy cập và thao tác bộ nhớ an toàn qua GameGuardian.
-- **Hệ thống Cache**: Tối ưu hóa hiệu suất qua cache thông minh.
-- **Tìm kiếm dựa trên Tên**: Dễ dàng tìm trường và lớp theo tên.
+- **Dynamic Il2Cpp Versioning**: Automatically detects and adapts to Il2Cpp versions from v22 to v31.
+- **Full Il2Cpp Metadata Support**: Access and analyze global Il2Cpp metadata.
+- **Class Inspection**: Retrieve class information, including fields, methods, and properties.
+- **Type System**: Detailed type analysis with support for generics, arrays, and value types.
+- **Object Manipulation**: Find and manipulate Il2Cpp objects in memory.
+- **Memory Management**: Secure memory access and manipulation via GameGuardian.
+- **Caching System**: Optimizes performance through intelligent caching.
+- **Name-based Search**: Easily find fields and classes by name.
 
-## 📋 Yêu cầu
+## 📋 Requirements
 
-- GameGuardian được cài đặt trên thiết bị Android.
-- Ứng dụng mục tiêu sử dụng framework Il2Cpp.
-- Kiến thức cơ bản về lập trình Lua.
+- GameGuardian installed on an Android device.
+- Target application using the Il2Cpp framework.
+- Basic knowledge of Lua programming.
 
 ## ⚒️ Build
 
-- Trong GameGuardian, chạy script `buildLT9.lua` --> build/Il2CppGG.lua.
+- In GameGuardian, run the script `buildLT9.lua` --> `build/Il2CppGG.lua`.
 
-## 📂 Cấu trúc Dự án
+## 📂 Project Structure
+
 
 ```
 
 Il2CppGG/
-├── Androidinfo.lua (Android device information helper)
-├── buildLT9.lua (Module bundling build script)
-├── Class.lua (Il2Cpp class module)
-├── Field.lua (Il2Cpp field module)
-├── Il2Cpp.lua (Core module for versioning and utilities)
-├── Image.lua (Il2Cpp image/assembly module)
-├── init.lua (Development entry point)
-├── Meta.lua (Il2Cpp metadata module)
-├── Method.lua (Il2Cpp method module)
-├── Object.lua (Memory object manipulation)
-├── Struct.lua (Version-specific Il2Cpp structures)
-├── Type.lua (Il2Cpp type module)
-├── Universalsearcher.lua (Metadata and pointer locator)
-├── Version.lua (Version detection and structure selection)
-├── Param.lua (Parameter operations module)
-├── Hook.lua (Memory hooking for modification and reverse engineering)
-├── Patch.lua (Memory Patch)
-├── Dump.lua (Class dumping to C# format)
-├── test.lua (Usage examples for hooking and dumping)
-└── build/
-    └── Il2CppGG.lua (Bundled production script)
+├── core/
+│   ├── Il2Cpp.lua (Core module, handles versioning and utilities)
+│   ├── Struct.lua (Defines version-specific Il2Cpp structures)
+│   ├── Version.lua (Version detection and structure selection)
+│   ├── Universalsearcher.lua (Module for locating metadata and key pointers)
+│   └── Meta.lua (Module for Il2Cpp metadata)
+├── api/
+│   ├── Class.lua (Module for Il2Cpp classes)
+│   ├── Field.lua (Module for Il2Cpp fields)
+│   ├── Method.lua (Module for Il2Cpp methods)
+│   ├── Type.lua (Module for Il2Cpp types)
+│   ├── Image.lua (Module for Il2Cpp images/assemblies)
+│   ├── Object.lua (Module for memory object manipulation)
+│   └── Param.lua (Parameter operations module)
+├── utils/
+│   ├── Androidinfo.lua (Helper for Android device information)
+│   ├── Hook.lua (Memory hooking for modification and reverse engineering)
+│   ├── Patch.lua (Memory Patch)
+│   └── Dump.lua (Class dumping to C# format)
+├── build/
+│   └── Il2CppGG.lua (Bundled, production-ready script)
+├── buildLT9.lua (Build script to bundle modules)
+├── init.lua (Entry point for development)
+└── test.lua (Usage examples for hooking and dumping)
+
 ```
 
-Đối với sử dụng chung, bạn chỉ cần file `build/Il2CppGG.lua`. Các file khác dành cho phát triển và đóng góp.
+For general use, you only need the `build/Il2CppGG.lua` file. Other files are for development and contribution.
 
-## 📝 Lưu ý
+## 📝 Notes
 
-- Công cụ này được thiết kế cho mục đích giáo dục và nghiên cứu.
-- Một số tính năng có thể yêu cầu phiên bản Il2Cpp cụ thể.
-- Luôn cẩn thận khi sửa đổi bộ nhớ trong ứng dụng đang chạy.
-- Sử dụng các tính năng một cách có trách nhiệm và chỉ trên ứng dụng bạn sở hữu hoặc có quyền phân tích.
+- This tool is designed for educational and research purposes.
+- Some features may require specific Il2Cpp versions.
+- Always be careful when modifying memory in a running application.
+- Use features responsibly and only on applications you own or have permission to analyze.
 
-## 👤 Tác giả
+## 👤 Author
 
 **LeThi9GG**
 
-## 🤝 Đóng góp
+## 🤝 Contributing
 
-Đóng góp, báo lỗi và yêu cầu tính năng đều được chào đón! Vui lòng kiểm tra trang [[issues|https://github.com/lethi9gg/Il2CppGG/issues]].
+Contributions, bug reports, and feature requests are welcome! Please check the [[issues|https://github.com/lethi9gg/Il2CppGG/issues]] page.
 
-## 📄 Giấy phép
+## 📄 License
 
-Dự án này được cấp phép cho mục đích giáo dục và nghiên cứu. Vui lòng tôn trọng điều khoản sử dụng của bất kỳ ứng dụng nào bạn phân tích bằng công cụ này.
+This project is licensed for educational and research purposes. Please respect the terms of use of any application you analyze using this tool.
 
 ---
 
-**Disclaimer**: Công cụ này chỉ dành cho mục đích giáo dục. Sử dụng có trách nhiệm và chỉ trên ứng dụng bạn sở hữu hoặc có quyền phân tích.
+**Disclaimer**: This tool is for educational purposes only. Use responsibly and only on applications you own or have permission to analyze.

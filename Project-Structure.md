@@ -1,19 +1,19 @@
-# Cấu trúc Dự án
+# Project Structure
 
-Cấu trúc thư mục Il2CppGG như sau:
+The Il2CppGG directory structure is as follows:
 
-- **Androidinfo.lua**: Helper lấy thông tin thiết bị Android (platform, SDK) để xử lý fix pointers cho Android SDK >=30.
-- **buildLT9.lua**: Script build để bundle tất cả modules thành file `build/Il2CppGG.lua`.
-- **Class.lua**: Xử lý Il2Cpp classes, hỗ trợ cache, tìm kiếm theo tên/index, lấy thông tin (name, namespace, fields, methods, interfaces).
-- **Field.lua**: Xử lý fields, lấy/đặt giá trị instance/static, kiểm tra type/access.
-- **Il2Cpp.lua**: Module cốt lõi, định nghĩa types, flags, enums, xử lý pointers, align, và UTF8 strings.
-- **Image.lua**: Xử lý images/assemblies, lấy types/classes, hỗ trợ corlib và exported types.
-- **init.lua**: Điểm vào khởi tạo, tìm metadata, setup header, types, và return API.
-- **Meta.lua**: Xử lý metadata, tìm strings, generic containers/parameters, method/parameter definitions.
-- **Method.lua**: Xử lý methods, lấy params/return type, kiểm tra instance/static/generic.
-- **Object.lua**: Tìm/filter đối tượng trong bộ nhớ, hỗ trợ REGION_ANONYMOUS và fix Android SDK >=30.
-- **Struct.lua**: Định nghĩa structs version-specific (Header, Type, Class, MethodInfo, Generic, v.v.).
-- **Type.lua**: Xử lý types, từ address/index, kiểm tra (reference/struct/enum/array), lấy name/size/token.
-- **Universalsearcher.lua**: Tìm metadata và Il2CppMetadataRegistration trong bộ nhớ.
-- **Version.lua**: Phát hiện phiên bản Il2Cpp và chọn structs phù hợp.
-- **build/Il2CppGG.lua**: File bundle, sẵn sàng sử dụng trong GameGuardian.
+- **Androidinfo.lua**: Android device information helper (platform, SDK) used to handle pointer fixes for Android SDK >=30.
+- **buildLT9.lua**: Build script to bundle all modules into a single `build/Il2CppGG.lua` file.
+- **Class.lua**: Handles Il2Cpp classes, supporting caching, name/index search, and metadata retrieval (name, namespace, fields, methods, interfaces).
+- **Field.lua**: Handles fields, including getting/setting instance/static values and checking type/access.
+- **Il2Cpp.lua**: Core module defining types, flags, enums, pointer handling, alignment, and UTF8 strings.
+- **Image.lua**: Handles images/assemblies, retrieving types/classes, and supporting corlib and exported types.
+- **init.lua**: Initialization entry point that locates metadata, sets up headers/types, and returns the API.
+- **Meta.lua**: Handles metadata, finding strings, generic containers/parameters, and method/parameter definitions.
+- **Method.lua**: Handles methods, retrieving parameters/return types, and checking instance/static/generic status.
+- **Object.lua**: Finds and filters objects in memory, supporting `REGION_ANONYMOUS` and Android SDK >=30 fixes.
+- **Struct.lua**: Defines version-specific structs (Header, Type, Class, MethodInfo, Generic, etc.).
+- **Type.lua**: Handles types via address/index, checking categories (reference, struct, enum, array), and retrieving name/size/token.
+- **Universalsearcher.lua**: Locates metadata and `Il2CppMetadataRegistration` within memory.
+- **Version.lua**: Detects the Il2Cpp version and selects the appropriate structures.
+- **build/Il2CppGG.lua**: Bundled production file, ready for use in GameGuardian.

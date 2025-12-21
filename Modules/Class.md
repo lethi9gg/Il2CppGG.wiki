@@ -1,7 +1,7 @@
 # Class Module
 
 ## Overview
-Class module quản lý classes trong Il2Cpp, hỗ trợ tìm bằng tên/address/index, lấy fields/methods, kiểm tra type (value/enum), và dump C#.
+The Class module manages classes in Il2Cpp, supporting lookup by name/address/index, retrieving fields/methods, checking type (value/enum), and dumping C#.
 
 ## Installation/Usage
 ```lua
@@ -11,65 +11,65 @@ local Class = Il2Cpp.Class
 ## API Reference
 
 ### Il2Cpp.Class(addr_name_index, add)
-- **Description**: Tạo class từ address, tên, hoặc index.
+- **Description**: Creates a class from an address, name, or index.
 - **Parameters**:
-  - `addr_name_index` (string|number): Tên, address, hoặc index.
-  - `add` (any, optional): Tham số bổ sung (add to list).
-- **Returns**: Class object hoặc array.
+  - `addr_name_index` (string|number): Name, address, or index.
+  - `add` (any, optional): Additional parameter (add to list).
+- **Returns**: Class object or array.
 - **Example**:
   ```lua
   local player = Il2Cpp.Class("PlayerScript")
   ```
 
 ### class:GetName()
-- **Description**: Lấy tên class (hỗ trợ generic với <T>).
+- **Description**: Gets the class name (supports generic with <T>).
 - **Returns**: String.
 
 ### class:GetNamespace()
-- **Description**: Lấy namespace.
+- **Description**: Gets the namespace.
 - **Returns**: String.
 
 ### class:GetFields()
-- **Description**: Lấy tất cả fields (cached).
-- **Returns**: Array field objects.
+- **Description**: Gets all fields (cached).
+- **Returns**: Array of field objects.
 
 ### class:GetField(name)
-- **Description**: Tìm field bằng tên.
+- **Description**: Finds a field by name.
 - **Parameters**:
   - `name` (string).
-- **Returns**: Field object hoặc nil.
+- **Returns**: Field object or nil.
 
 ### class:GetMethods()
-- **Description**: Lấy tất cả methods (cached).
-- **Returns**: Array method objects.
+- **Description**: Gets all methods (cached).
+- **Returns**: Array of method objects.
 
 ### class:GetMethod(name)
-- **Description**: Tìm method bằng tên.
+- **Description**: Finds a method by name.
 - **Parameters**:
   - `name` (string).
-- **Returns**: Method object hoặc nil.
+- **Returns**: Method object or nil.
 
 ### class:GetInstance()
-- **Description**: Tìm instances của class trong memory (sử dụng Object module).
-- **Returns**: Array object addresses.
+- **Description**: Finds instances of the class in memory (using the Object module).
+- **Returns**: Array of object addresses.
 - **Example**:
   ```lua
   local instances = player:GetInstance()
-  print(#instances)  -- Số lượng objects
+  print(#instances)  -- Number of objects
   ```
 
 ### class:IsValueType()
-- **Description**: Kiểm tra có phải value type.
+- **Description**: Checks if it's a value type.
 - **Returns**: Boolean.
 
 ### class:IsEnum()
-- **Description**: Kiểm tra có phải enum.
+- **Description**: Checks if it's an enum.
 - **Returns**: Boolean.
 
 ### class:Dump(config)
-- **Description**: Dump class thành C# string.
+- **Description**: Dumps the class into a C# string.
 - **Parameters**:
-  - `config` (table, optional): Cấu hình dump.
+  - `config` (table, optional): Dump configuration.
 - **Returns**: String.
 - **Example**:
   ```lua
@@ -77,7 +77,7 @@ local Class = Il2Cpp.Class
   ```
 
 ## Examples
-- Tìm class và fields:
+- Finding a class and its fields:
   ```lua
   local player = Il2Cpp.Class("Namespace.PlayerScript")
   local fields = player:GetFields()
@@ -87,6 +87,6 @@ local Class = Il2Cpp.Class
   ```
 
 ## Notes
-- **Cache**: Cache class objects để tái sử dụng.
-- **Generic**: Hỗ trợ generic classes với type parameters.
-- **Index**: Sử dụng GetIndex() để lấy index nhanh hơn khi tìm lặp lại.
+- **Cache**: Class objects are cached for reuse.
+- **Generic**: Supports generic classes with type parameters.
+- **Index**: Use GetIndex() for faster lookups when iterating repeatedly.

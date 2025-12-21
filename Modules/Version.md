@@ -1,16 +1,16 @@
 # Module Version.lua
 
-Module phát hiện phiên bản Il2Cpp.
+Module for detecting Il2Cpp version.
 
-## Mô tả
+## Description
 
-`Version.lua` phát hiện phiên bản Il2Cpp (v22-v31) và chọn cấu trúc phù hợp.
+`Version.lua` detects the Il2Cpp version (v22-v31) and selects the appropriate structure.
 
-## Các hàm chính
+## Main Functions
 
-- **Version()**: Trả về phiên bản Il2Cpp hiện tại.
+- **Version()**: Returns the current Il2Cpp version.
 
-## Lưu ý
+## Notes
 
-- Được dùng trong [[Modules/Il2Cpp|Il2Cpp.lua]] để lọc fields/structs.
-- Hỗ trợ versions: 22, 23, 24, 24.1, 24.2, 24.3, 24.4, 24.5, 27, 27.1, 27.2, 29, 29.1, 31.
+- Used in [[Modules/Il2Cpp|Il2Cpp.lua]] to filter fields/structs.
+- Supported versions: 22, 23, 24, 24.1, 24.2, 24.3, 24.4, 24.5, 27, 27.1, 27.2, 29, 29.1, 31.

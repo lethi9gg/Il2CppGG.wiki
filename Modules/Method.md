@@ -1,7 +1,7 @@
 # Method Module
 
 ## Overview
-Method module quản lý methods, hỗ trợ tìm bằng tên/address, get params/return type, patching pointer, và hooking (tích hợp Hook module).
+The Method module manages methods, supporting lookup by name/address, getting params/return type, patching pointers, and hooking (integrated with Hook module).
 
 ## Installation/Usage
 ```lua
@@ -11,7 +11,7 @@ local Method = Il2Cpp.Method
 ## API Reference
 
 ### Il2Cpp.Method(addr_name, addList)
-- **Description**: Tạo method từ address hoặc tên.
+- **Description**: Creates a method from an address or name.
 - **Parameters**:
   - `addr_name` (string|number).
   - `addList` (any, optional): Add to GG list.
@@ -22,33 +22,33 @@ local Method = Il2Cpp.Method
   ```
 
 ### method:GetName()
-- **Description**: Lấy tên method.
+- **Description**: Gets the method name.
 - **Returns**: String.
 
 ### method:GetReturnType()
-- **Description**: Lấy return type.
+- **Description**: Gets the return type.
 - **Returns**: Type object.
 
 ### method:GetParamCount()
-- **Description**: Lấy số params.
+- **Description**: Gets the number of parameters.
 - **Returns**: Number.
 
 ### method:GetParam()
-- **Description**: Lấy array params.
-- **Returns**: Array param info.
+- **Description**: Gets an array of parameter info.
+- **Returns**: Array of param info.
 
 ### method:SetValue(value)
-- **Description**: Patch method pointer (e.g., set to false để disable).
+- **Description**: Patches the method pointer (e.g., set to false to disable).
 - **Parameters**:
-  - `value` (any): Giá trị mới.
+  - `value` (any): New value.
 - **Example**:
   ```lua
   update:SetValue(false)  -- Disable method
-  update:RestoreValue()   -- Khôi phục
+  update:RestoreValue()   -- Restore
   ```
 
 ### method:method()
-- **Description**: Tạo hook cho method (param hooking).
+- **Description**: Creates a hook for the method (parameter hooking).
 - **Returns**: Hook instance.
 - **Example**:
   ```lua
@@ -58,7 +58,7 @@ local Method = Il2Cpp.Method
   ```
 
 ### method:call()
-- **Description**: Tạo hook call cho method khác.
+- **Description**: Creates a hook call for another method.
 - **Returns**: Hook call instance.
 - **Example**:
   ```lua
@@ -67,15 +67,15 @@ local Method = Il2Cpp.Method
   ```
 
 ### method:IsStatic()
-- **Description**: Kiểm tra static method.
+- **Description**: Checks if it's a static method.
 - **Returns**: Boolean.
 
 ### method:IsAbstract()
-- **Description**: Kiểm tra abstract.
+- **Description**: Checks if it's abstract.
 - **Returns**: Boolean.
 
 ## Examples
-- Hook param:
+- Hook parameters:
   ```lua
   local addPoints = Il2Cpp.Method("addPoints")
   local _hook = addPoints:method()
@@ -85,6 +85,6 @@ local Method = Il2Cpp.Method
   ```
 
 ## Notes
-- **Hooking**: Tích hợp với Hook module cho advanced modding.
-- **Params**: Hỗ trợ version-specific param handling (v31+).
-- **Patch**: RestoreValue() để undo patch.
+- **Hooking**: Integrated with Hook module for advanced modding.
+- **Params**: Supports version-specific parameter handling (v31+).
+- **Patch**: Use RestoreValue() to undo the patch.

@@ -1,29 +1,29 @@
 # Module init.lua
 
-Điểm vào khởi tạo Il2Cpp.
+Initialization entry point for Il2Cpp.
 
-## Mô tả
+## Description
 
-`init.lua` là điểm khởi tạo cho Il2CppGG, thiết lập metadata, header, types, và trả về API chính.
+`init.lua` is the initialization entry point for Il2CppGG, setting up metadata, header, types, and returning the main API.
 
-## Nội dung chính
+## Main Content
 
 - **Require Il2Cpp**:
   ```lua
   Il2Cpp = require "Il2Cpp"()
   ```
-- **Tìm metadata**: Gọi `Il2Cpp.Universalsearcher:FindGlobalMetaData()` để lấy metaStart/metaEnd.
+- **Find metadata**: Call `Il2Cpp.Universalsearcher:FindGlobalMetaData()` to get metaStart/metaEnd.
 - **Setup Meta**:
   - Set `Il2Cpp.Meta.metaStart`, `metaEnd`.
-  - Tạo `Il2Cpp.Meta.Header` từ `Il2CppGlobalMetadataHeader(metaStart)`.
-  - Set `regionClass` (REGION_ANONYMOUS cho v29.1+, REGION_C_ALLOC cho khác).
-- **Metadata Registration**: Gọi `Il2Cpp.Universalsearcher.Il2CppMetadataRegistration()`.
-- **Xử lý offsets**: Cập nhật offsets cho `Meta.Header` (stringOffset, typeDefinitionsOffset, v.v.).
-- **Tính typeSize**: `typeDefinitionsSize / typeCount`.
-- **Setup Type**: Set `Il2Cpp.Type.typeCount` và `type` từ metaReg.
-- **Return**: Trả về Il2Cpp API.
+  - Create `Il2Cpp.Meta.Header` from `Il2CppGlobalMetadataHeader(metaStart)`.
+  - Set `regionClass` (REGION_ANONYMOUS for v29.1+, REGION_C_ALLOC for others).
+- **Metadata Registration**: Call `Il2Cpp.Universalsearcher.Il2CppMetadataRegistration()`.
+- **Process offsets**: Update offsets for `Meta.Header` (stringOffset, typeDefinitionsOffset, etc.).
+- **Calculate typeSize**: `typeDefinitionsSize / typeCount`.
+- **Setup Type**: Set `Il2Cpp.Type.typeCount` and `type` from metaReg.
+- **Return**: Return the Il2Cpp API.
 
-## Lưu ý
+## Note
 
-- File này chạy đầu tiên để khởi tạo.
-- Đảm bảo `Universalsearcher` hoạt động để tìm metadata.
+- This file runs first to initialize the module.
+- Ensure `Universalsearcher` is functional to locate metadata.

@@ -1,43 +1,56 @@
-# Hướng dẫn Đóng góp
+# Contributing Guide
 
-Chúng tôi hoan nghênh mọi đóng góp cho Il2CppGG!
+We welcome all contributions to Il2CppGG!
 
-## Các bước đóng góp
+## Steps to Contribute
 
 1. **Fork Repository**:
    ```bash
-   git clone https://github.com/lethi9gg/Il2CppGG.git
+   git clone [https://github.com/lethi9gg/Il2CppGG.git](https://github.com/lethi9gg/Il2CppGG.git)
    cd Il2CppGG
-   ```
-2. **Tạo Branch**:
-   ```bash
-   git checkout -b feature/ten-tinh-nang
-   ```
+
+```
+
+2. **Create Branch**:
+```bash
+git checkout -b feature/feature-name
+
+```
+
+
 3. **Commit Changes**:
-   ```bash
-   git commit -m 'Mô tả chi tiết thay đổi'
-   ```
+```bash
+git commit -m 'Detailed description of changes'
+
+```
+
+
 4. **Push Branch**:
-   ```bash
-   git push origin feature/ten-tinh-nang
-   ```
-5. **Tạo Pull Request**:
-   - Truy cập GitHub và tạo PR từ branch của bạn.
-   - Mô tả rõ ràng tính năng hoặc fix.
+```bash
+git push origin feature/feature-name
+
+```
+
+
+5. **Create Pull Request**:
+* Go to GitHub and create a PR from your branch.
+* Clearly describe the feature or fix.
+
+
 
 ## Code Style
 
-- **Indentation**: 4 spaces.
-- **Comments**: Chi tiết, bằng tiếng Anh hoặc Việt tùy ngữ cảnh.
-- **Naming**: Rõ ràng, tuân theo Lua conventions (camelCase hoặc snake_case).
-- **Error Handling**: Thêm kiểm tra lỗi cho các hàm quan trọng.
+* **Indentation**: 4 spaces.
+* **Comments**: Detailed, in English or Vietnamese depending on context.
+* **Naming**: Clear, following Lua conventions (camelCase or snake_case).
+* **Error Handling**: Add error checks for critical functions.
 
-## Báo lỗi
+## Reporting Bugs
 
-- Tạo issue tại [[issues|https://github.com/lethi9gg/Il2CppGG/issues]].
-- Cung cấp: Version Il2Cpp, Android SDK, log lỗi, và bước tái hiện.
+* Create an issue at [[issues|https://github.com/lethi9gg/Il2CppGG/issues]].
+* Provide: Il2Cpp Version, Android SDK, error logs, and reproduction steps.
 
-## Yêu cầu tính năng
+## Feature Requests
 
-- Mô tả rõ ràng tính năng mong muốn trong issue.
-- Đề xuất cách triển khai nếu có.
+* Clearly describe the desired feature in an issue.
+* Propose an implementation method if possible.

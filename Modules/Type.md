@@ -1,7 +1,7 @@
 # Type Module
 
 ## Overview
-Type module quản lý types trong Il2Cpp, hỗ trợ kiểm tra (value/enum/reference), get name/size, và string representation.
+The Type module manages types in Il2Cpp, supporting checks (value/enum/reference), getting name/size, and string representation.
 
 ## Installation/Usage
 ```lua
@@ -11,9 +11,9 @@ local Type = Il2Cpp.Type
 ## API Reference
 
 ### Il2Cpp.Type(address)
-- **Description**: Tạo type từ address hoặc index.
+- **Description**: Creates a type from an address or index.
 - **Parameters**:
-  - `address` (number): Address hoặc index.
+  - `address` (number): Address or index.
 - **Returns**: Type object.
 - **Example**:
   ```lua
@@ -21,7 +21,7 @@ local Type = Il2Cpp.Type
   ```
 
 ### type:GetName()
-- **Description**: Lấy tên type (hỗ trợ generic/array/pointer).
+- **Description**: Gets the type name (supports generic/array/pointer).
 - **Returns**: String.
 - **Example**:
   ```lua
@@ -29,27 +29,27 @@ local Type = Il2Cpp.Type
   ```
 
 ### type:IsValueType()
-- **Description**: Kiểm tra value type.
+- **Description**: Checks if it's a value type.
 - **Returns**: Boolean.
 
 ### type:IsEnum()
-- **Description**: Kiểm tra enum.
+- **Description**: Checks if it's an enum.
 - **Returns**: Boolean.
 
 ### type:IsReference()
-- **Description**: Kiểm tra reference type (string/array/class).
+- **Description**: Checks if it's a reference type (string/array/class).
 - **Returns**: Boolean.
 
 ### type:GetSize()
-- **Description**: Lấy size in bytes (pointer size cho reference).
+- **Description**: Gets size in bytes (pointer size for references).
 - **Returns**: Number.
 
 ### type:ToString()
-- **Description**: String representation (với flags như byref/pinned).
+- **Description**: String representation (with flags like byref/pinned).
 - **Returns**: String.
 
 ## Examples
-- Kiểm tra type:
+- Check type:
   ```lua
   local t = field:GetType()
   if t:IsValueType() then
@@ -58,5 +58,5 @@ local Type = Il2Cpp.Type
   ```
 
 ## Notes
-- **Cache**: Cache types để tối ưu.
-- **Generic**: Hỗ trợ generic instances và definitions.
+- **Cache**: Types are cached for optimization.
+- **Generic**: Supports generic instances and definitions.

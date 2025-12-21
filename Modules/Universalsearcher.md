@@ -1,17 +1,17 @@
 # Module Universalsearcher.lua
 
-Module tìm kiếm metadata và registration.
+Module for searching metadata and registration.
 
-## Mô tả
+## Description
 
-`Universalsearcher.lua` cung cấp các hàm để định vị global metadata và Il2CppMetadataRegistration trong bộ nhớ.
+`Universalsearcher.lua` provides functions to locate global metadata and Il2CppMetadataRegistration in memory.
 
-## Các hàm chính
+## Main Functions
 
-- **FindGlobalMetaData()**: Tìm metaStart và metaEnd của global metadata.
-- **Il2CppMetadataRegistration()**: Tìm và khởi tạo Il2CppMetadataRegistration.
+- **FindGlobalMetaData()**: Finds metaStart and metaEnd of global metadata.
+- **Il2CppMetadataRegistration()**: Finds and initializes Il2CppMetadataRegistration.
 
-## Lưu ý
+## Notes
 
-- Được gọi trong [[Modules/init|init.lua]] để khởi tạo.
-- Sử dụng GameGuardian API để search bộ nhớ.
+- Called in [[Modules/init|init.lua]] for initialization.
+- Uses GameGuardian API for memory search.

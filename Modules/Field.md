@@ -1,7 +1,7 @@
 # Field Module
 
 ## Overview
-Field module quản lý fields, hỗ trợ get/set value cho instance/static, kiểm tra type, và offset.
+The Field module manages fields, supporting get/set value for instance/static fields, type checking, and offset handling.
 
 ## Installation/Usage
 ```lua
@@ -11,33 +11,33 @@ local Field = Il2Cpp.Field
 ## API Reference
 
 ### Il2Cpp.Field(addr_name)
-- **Description**: Tạo field từ address hoặc tên.
+- **Description**: Creates a field from an address or name.
 - **Parameters**:
   - `addr_name` (string|number).
-- **Returns**: Field object hoặc array.
+- **Returns**: Field object or array.
 - **Example**:
   ```lua
   local points = Il2Cpp.Field("points")
   ```
 
 ### field:GetName()
-- **Description**: Lấy tên field.
+- **Description**: Gets the field name.
 - **Returns**: String.
 
 ### field:GetOffset()
-- **Description**: Lấy offset.
+- **Description**: Gets the offset.
 - **Returns**: Number.
 
 ### field:GetType()
-- **Description**: Lấy type.
+- **Description**: Gets the type.
 - **Returns**: Type object.
 
 ### field:SetValue(obj, value)
-- **Description**: Set value cho instance field.
+- **Description**: Sets value for an instance field.
 - **Parameters**:
-  - `obj` (table): Array object addresses.
+  - `obj` (table): Array of object addresses.
   - `value` (any).
-- **Returns**: Array results (đã set).
+- **Returns**: Array of results (already set).
 - **Example**:
   ```lua
   local instances = class:GetInstance()
@@ -45,7 +45,7 @@ local Field = Il2Cpp.Field
   ```
 
 ### field:StaticSetValue(value)
-- **Description**: Set value cho static field.
+- **Description**: Sets value for a static field.
 - **Parameters**:
   - `value` (any).
 - **Example**:
@@ -54,11 +54,11 @@ local Field = Il2Cpp.Field
   ```
 
 ### field:IsInstance()
-- **Description**: Kiểm tra instance field.
+- **Description**: Checks if it's an instance field.
 - **Returns**: Boolean.
 
 ### field:IsNormalStatic()
-- **Description**: Kiểm tra normal static field (không thread-static hoặc literal).
+- **Description**: Checks if it's a normal static field (not thread-static or literal).
 - **Returns**: Boolean.
 
 ## Examples
@@ -69,5 +69,5 @@ local Field = Il2Cpp.Field
   ```
 
 ## Notes
-- **Errors**: Throw error nếu set sai type (instance vs static).
-- **Type Mapping**: Sử dụng Il2Cpp.type để map flags (e.g., int = 4).
+- **Errors**: Throws an error if setting incorrect type (instance vs static).
+- **Type Mapping**: Uses Il2Cpp.type to map flags (e.g., int = 4).

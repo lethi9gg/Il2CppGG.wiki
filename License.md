@@ -1,14 +1,14 @@
-# Giấy phép
+# License
 
-Dự án Il2CppGG được cấp phép theo **MIT License** cho mục đích giáo dục và nghiên cứu. Bạn có thể:
+The Il2CppGG project is licensed under the **MIT License** for educational and research purposes. You may:
 
-- Sử dụng, sao chép, sửa đổi, và phân phối mã nguồn.
-- Tôn trọng điều khoản sử dụng của ứng dụng mục tiêu.
+- Use, copy, modify, and distribute the source code.
+- Respect the terms of service of the target application.
 
-**Điều kiện**:
-- Giữ lại thông báo bản quyền và disclaimer.
-- Không sử dụng cho mục đích thương mại mà không có sự cho phép.
+**Conditions**:
+- Retain the copyright notice and disclaimer.
+- Do not use for commercial purposes without permission.
 
 **Disclaimer**:
-- Không chịu trách nhiệm cho bất kỳ thiệt hại nào từ việc sử dụng công cụ.
-- Chỉ sử dụng trên ứng dụng bạn sở hữu hoặc có quyền phân tích.
+- No responsibility is taken for any damage resulting from the use of this tool.
+- Only use on applications you own or have the right to analyze.

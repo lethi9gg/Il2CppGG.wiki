@@ -1,20 +1,20 @@
 # Il2Cpp Core Module
 
 ## Overview
-Il2Cpp là module chính của toolkit Il2CppGG, cung cấp framework cốt lõi để khởi tạo và quản lý Il2Cpp trong GameGuardian. Nó tự động detect và đăng ký global-metadata.dat và libil2cpp.so, hỗ trợ các phiên bản Il2Cpp từ 22 đến 31 (bao gồm obfuscated metadata). Module này tích hợp các module con như Image, Class, Method, v.v., và cung cấp các hàm tiện ích như fix pointer, đọc string UTF-8, và dumping toàn bộ metadata.
+Il2Cpp is the main module of the Il2CppGG toolkit, providing the core framework for initializing and managing Il2Cpp within GameGuardian. It automatically detects and registers global-metadata.dat and libil2cpp.so, supporting Il2Cpp versions from 22 to 31 (including obfuscated metadata). This module integrates sub-modules like Image, Class, Method, etc., and provides utility functions such as pointer fixing, UTF-8 string reading, and complete metadata dumping.
 
-Toolkit được thiết kế cho reverse engineering và modding game Unity, chạy trên Lua trong GameGuardian, hỗ trợ cả ARM32 và ARM64.
+The toolkit is designed for reverse engineering and modding Unity games, running on Lua within GameGuardian, supporting both ARM32 and ARM64.
 
 ## Installation/Usage
-Yêu cầu: GameGuardian cài đặt trên Android.
+Requirements: GameGuardian installed on Android.
 
-1. Require module trong script Lua:
+1. Require the module in a Lua script:
    ```lua
    require("init")
-   Il2Cpp()  -- Khởi tạo tự động
+   Il2Cpp()  -- Automatic initialization
    ```
 
-2. Config tùy chọn (nếu cần chỉ định thủ công):
+2. Optional configuration (if manual specification is needed):
    ```lua
    Il2Cpp({ metaStart = 0x12345678, metaEnd = 0x87654321, il2cppStart = 0xABCDEF, il2cppEnd = 0xFEDCBA })
    ```
@@ -22,43 +22,43 @@ Yêu cầu: GameGuardian cài đặt trên Android.
 ## API Reference
 
 ### Il2Cpp(config)
-- **Description**: Khởi tạo Il2Cpp, tìm metadata và il2cpp nếu không cung cấp config.
+- **Description**: Initializes Il2Cpp, finding metadata and il2cpp if no config is provided.
 - **Parameters**:
-  - `config` (table, optional): `{metaStart, metaEnd, il2cppStart, il2cppEnd}` để override auto-detection.
-- **Returns**: Table Il2Cpp API với các module con (Image, Class, v.v.).
+  - `config` (table, optional): `{metaStart, metaEnd, il2cppStart, il2cppEnd}` to override auto-detection.
+- **Returns**: Il2Cpp API table with sub-modules (Image, Class, etc.).
 - **Example**:
   ```lua
-  require("init")
+   require("init")
   local il2cpp = Il2Cpp()
-  print(il2cpp.Version)  -- In phiên bản Il2Cpp detect được
+  print(il2cpp.Version)  -- Prints detected Il2Cpp version
   ```
 
 ### Il2Cpp:Dumper(config, target)
-- **Description**: Dump metadata thành file C# (dump.cs), hỗ trợ filter theo image hoặc class.
+- **Description**: Dumps metadata to a C# file (dump.cs), supports filtering by image or class.
 - **Parameters**:
-  - `config` (table, optional): `{DumpField = true, DumpMethod = true, DumpFieldOffset = true, ...}` để tùy chỉnh nội dung dump.
-  - `target` (table, optional): `{path = "dump.cs", image = {Il2Cpp.Image("Assembly-CSharp")}}` để chỉ định file output và filter image.
-- **Returns**: String (đường dẫn file dump).
+  - `config` (table, optional): `{DumpField = true, DumpMethod = true, DumpFieldOffset = true, ...}` to customize dump content.
+  - `target` (table, optional): `{path = "dump.cs", image = {Il2Cpp.Image("Assembly-CSharp")}}` to specify output file and image filter.
+- **Returns**: String (dump file path).
 - **Example**:
   ```lua
   il2cpp:Dumper({DumpMethod = true}, {path = "/sdcard/dump.cs"})
-  gg.toast("Dump hoàn tất tại /sdcard/dump.cs")
+  gg.toast("Dump completed at /sdcard/dump.cs")
   ```
 
 ### Il2Cpp.FixValue(val)
-- **Description**: Mask pointer để tương thích 32/64-bit (loại bỏ bit cao không cần thiết).
+- **Description**: Masks pointer for 32/64-bit compatibility (removes unnecessary high bits).
 - **Parameters**:
-  - `val` (number): Giá trị pointer cần fix.
+  - `val` (number): Pointer value to fix.
 - **Returns**: Number (fixed value).
 - **Example**:
   ```lua
-  local fixedPtr = Il2Cpp.FixValue(0xFFFFFFFFFFFFFFFF)  -- Trở thành 0xFFFFFFFFFFFFFFF trên 64-bit
+  local fixedPtr = Il2Cpp.FixValue(0xFFFFFFFFFFFFFFFF)  -- Becomes 0xFFFFFFFFFFFFFFF on 64-bit
   ```
 
 ### Il2Cpp.GetPtr(address)
-- **Description**: Đọc giá trị pointer từ memory address.
+- **Description**: Reads pointer value from a memory address.
 - **Parameters**:
-  - `address` (number): Địa chỉ memory.
+  - `address` (number): Memory address.
 - **Returns**: Number (pointer value).
 - **Example**:
   ```lua
@@ -66,10 +66,10 @@ Yêu cầu: GameGuardian cài đặt trên Android.
   ```
 
 ### Il2Cpp.Utf8ToString(address, length)
-- **Description**: Chuyển bytes UTF-8 từ memory thành string, với cache để tối ưu.
+- **Description**: Converts UTF-8 bytes from memory to a string, with caching for optimization.
 - **Parameters**:
-  - `address` (number): Địa chỉ bắt đầu string.
-  - `length` (number, optional): Độ dài string (default: auto-detect).
+  - `address` (number): Starting address of the string.
+  - `length` (number, optional): String length (default: auto-detect).
 - **Returns**: String.
 - **Example**:
   ```lua
@@ -78,13 +78,13 @@ Yêu cầu: GameGuardian cài đặt trên Android.
   ```
 
 ## Examples
-- Khởi tạo và dump toàn bộ:
+- Initialization and full dump:
   ```lua
   require("init")
   Il2Cpp():Dumper()
   ```
 
-- Fix pointer và đọc string:
+- Fix pointer and read string:
   ```lua
   local addr = 0xDEADBEEF
   local fixed = Il2Cpp.FixValue(addr)
@@ -92,7 +92,7 @@ Yêu cầu: GameGuardian cài đặt trên Android.
   ```
 
 ## Notes
-- **Compatibility**: Hỗ trợ Il2Cpp v22-31, auto-detect version qua Version module.
-- **Performance**: Sử dụng cache nội bộ để tránh đọc memory lặp lại.
-- **Errors**: Nếu metadata không tìm thấy, sẽ alert qua gg.alert().
-- **Logging**: Sử dụng `Il2Cpp.log:info()` để debug (cần enable log).
+- **Compatibility**: Supports Il2Cpp v22-31, auto-detects version via the Version module.
+- **Performance**: Uses internal caching to avoid repeated memory reads.
+- **Errors**: If metadata is not found, alerts via gg.alert().
+- **Logging**: Uses `Il2Cpp.log:info()` for debugging (requires enabling logs).

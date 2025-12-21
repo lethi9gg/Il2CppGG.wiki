@@ -1,19 +1,19 @@
-# Yêu cầu Hệ thống
+# System Requirements
 
-Để sử dụng Il2CppGG, cần đáp ứng các yêu cầu sau:
+To use Il2CppGG, the following requirements must be met:
 
 - **GameGuardian**: 
-  - Phiên bản mới nhất, cài đặt trên thiết bị Android.
-  - Download tại: [GameGuardian](https://gameguardian.net).
-- **Thiết bị**: 
-  - Android với quyền root hoặc môi trường ảo (như F1VM, VirtualXposed) để chạy GameGuardian.
-  - Hỗ trợ cả x64 và x32 architectures.
-- **Ứng dụng Mục tiêu**: 
-  - Phải sử dụng Unity Il2Cpp backend (thường gặp ở game mobile).
-  - Kiểm tra file `libil2cpp.so` trong ứng dụng.
-- **Kiến thức**:
-  - **Lua cơ bản**: Hiểu về tables, functions, metatables, và cách sử dụng Lua trong GameGuardian.
-  - **Reverse Engineering**: Kiến thức về bộ nhớ, pointers, và Il2Cpp structures (metadata, classes, types).
-- **Phụ thuộc**: 
-  - Không cần package ngoài, chỉ dựa vào GameGuardian API (gg.searchNumber, gg.getValues, gg.loadResults, v.v.).
-- **Phiên bản Il2Cpp**: Hỗ trợ từ v22 đến v31 (xác định qua [[Modules/Version|Version.lua]]).
+  - Latest version installed on an Android device.
+  - Download at: [GameGuardian](https://gameguardian.net).
+- **Device**: 
+  - Android with root access or a virtual environment (such as F1VM, VirtualXposed) to run GameGuardian.
+  - Supports both x64 and x32 architectures.
+- **Target Application**: 
+  - Must use the Unity Il2Cpp backend (commonly found in mobile games).
+  - Verify the existence of the `libil2cpp.so` file in the application.
+- **Knowledge**:
+  - **Basic Lua**: Understanding of tables, functions, metatables, and using Lua within GameGuardian.
+  - **Reverse Engineering**: Knowledge of memory, pointers, and Il2Cpp structures (metadata, classes, types).
+- **Dependencies**: 
+  - No external packages required; relies solely on the GameGuardian API (gg.searchNumber, gg.getValues, gg.loadResults, etc.).
+- **Il2Cpp Versions**: Supported from v22 to v31 (determined via [[Modules/Version|Version.lua]]).

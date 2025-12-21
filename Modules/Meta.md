@@ -1,21 +1,21 @@
 # Module Meta.lua
 
-Module xử lý metadata Il2Cpp.
+Module for processing Il2Cpp metadata.
 
-## Mô tả
+## Description
 
-`Meta.lua` cung cấp API để truy cập và phân tích metadata Il2Cpp, bao gồm strings, generic containers/parameters, và method/parameter definitions.
+`Meta.lua` provides an API to access and analyze Il2Cpp metadata, including strings, generic containers/parameters, and method/parameter definitions.
 
-## Các hàm chính
+## Main Functions
 
-- **GetPointersToString(name, addList)**: Tìm pointers đến string trong metadata, search byte và pointer, hỗ trợ x64 mask `0xB400000000000000`.
-- **GetStringFromIndex(index)**: Lấy string từ index (dùng stringOffset).
-- **GetGenericContainer(index)**: Lấy generic container từ index hoặc offset.
-- **GetGenericParameter(index)**: Lấy generic parameter từ index hoặc offset.
-- **GetMethodDefinition(index)**: Lấy method definition từ index.
-- **GetParameterDefinition(index)**: Lấy parameter definition từ index.
+- **GetPointersToString(name, addList)**: Finds pointers to a string within metadata, searches by byte and pointer, supports x64 mask `0xB400000000000000`.
+- **GetStringFromIndex(index)**: Gets a string from an index (uses stringOffset).
+- **GetGenericContainer(index)**: Gets a generic container from an index or offset.
+- **GetGenericParameter(index)**: Gets a generic parameter from an index or offset.
+- **GetMethodDefinition(index)**: Gets a method definition from an index.
+- **GetParameterDefinition(index)**: Gets a parameter definition from an index.
 
-## Ví dụ sử dụng
+## Usage Example
 
 ```lua
 local Meta = require("Meta")
@@ -27,8 +27,8 @@ for _, ptr in ipairs(pointers) do
 end
 ```
 
-## Lưu ý
+## Notes
 
-- Search string dùng `gg.searchNumber` với format byte và pointer.
-- Hỗ trợ x64 fix cho Android SDK >=30.
-- Đảm bảo set ranges đúng (regionClass).
+- String search uses `gg.searchNumber` with byte and pointer formats.
+- Supports x64 fix for Android SDK >=30.
+- Ensure correct range settings (regionClass).
